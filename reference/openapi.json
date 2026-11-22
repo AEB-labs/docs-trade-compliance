@@ -12683,10 +12683,10 @@
       "CommandInfo": {
         "type": "object",
         "properties": {
-          "commandClass": {
+          "commandName": {
             "type": "string"
           },
-          "commandName": {
+          "commandClass": {
             "type": "string"
           }
         }
@@ -12713,11 +12713,17 @@
           },
           "inputStream": {},
           "content": {},
+          "outputStream": {},
           "contentType": {
             "type": "string"
           },
-          "outputStream": {},
-          "allCommands": {
+          "transferDataFlavors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivationDataFlavor"
+            }
+          },
+          "preferredCommands": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CommandInfo"
@@ -12727,16 +12733,10 @@
             "$ref": "#/components/schemas/CommandMap",
             "writeOnly": true
           },
-          "preferredCommands": {
+          "allCommands": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CommandInfo"
-            }
-          },
-          "transferDataFlavors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ActivationDataFlavor"
             }
           }
         }
@@ -12748,10 +12748,10 @@
             "type": "string"
           },
           "inputStream": {},
+          "outputStream": {},
           "contentType": {
             "type": "string"
-          },
-          "outputStream": {}
+          }
         }
       },
       "DownloadFileResponseDTO": {
