@@ -21,7 +21,7 @@ Some of the predefined goods attributes are:
 * **CLASSIFICATION\_US\_EAR\_CCL**: For US EAR export control numbers (ECCN) (from the Commerce Control List).
 * **CLASSIFICATION\_US\_EAR\_ACTRELEVANT** with value **EAR99**:  For US EAR, to indicate that the item is classified as "EAR99" (meaning it has no ECCN but is still subject to the EAR). This goods attribute is supported only for clients using version 1 for goods attribute handling (see below).
 
-> 📘 Adding and editing of goods attributes can be done only in the Export Controls web application.\
+> 📘 Adding and editing of goods attributes can be done in the Export Controls web application or using the SetECMaterialMasterFileData API.\
 > The list of **all** defined goods attributes and their identification codes can be seen in the master data of the  Export Controls web application.
 
 ## Indicating that an item is completely classified
