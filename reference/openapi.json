@@ -2401,6 +2401,137 @@
         }
       }
     },
+    "/ExportControl/v2/setECMaterialMasterFileData": {
+      "post": {
+        "tags": [
+          "Export Control"
+        ],
+        "summary": "Create or update material classifications in the master file data.",
+        "description": "Create or update multiple material classifications in the master file data of the engine.<br>Because of performance and transactional issues it is recommended to transfer about 100 material classifications within one synchronous call.<br>All transferred material classifications will be either created or updated. The *materialId* will be checked before processing. In case of any unfilled *materialId*, nothing will be done.<br>In case of other problems for a single material classification, e.g. locking, the processing is usually continued with the next material classification, skipping the problematic one. Such errors will set the response's *hasErrors* or *hasWarnings* fields to true. To analyze the situations check the response for details.",
+        "operationId": "setECMaterialMasterFileData",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetECMaterialMasterFileDataRequestDTO"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/SetECMaterialMasterFileDataRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK. The operation response. See response schema documentation for details.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetECMaterialMasterFileDataResponseDTO"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetECMaterialMasterFileDataResponseDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. Missing or invalid authorization token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. Use POST.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Not Acceptable. This resource produces application/json or application/xml.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type. This resource accepts application/json or application/xml.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. See errorMessage for details.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              },
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorData"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/ExportControl/v2/updateCustomsInfo": {
       "post": {
         "tags": [
@@ -11849,6 +11980,138 @@
           "transactionIdHost"
         ]
       },
+      "SetECMaterialMasterFileDataResponseDTO": {
+        "type": "object",
+        "description": "The response to a request to create or update multiple material classifications in the master file data.",
+        "properties": {
+          "hasErrors": {
+            "type": "boolean",
+            "description": "<p>True, if there are any error messages.</p><p>An error usually means that the request could not be performed.</p><p>Error details are provided in the messages[] array.</p>",
+            "example": false
+          },
+          "hasOnlyRetryableErrors": {
+            "type": "boolean",
+            "description": "<p>True, if there are any error messages.</p><p>Error details are provided in the messages[] array.</p>",
+            "example": true
+          },
+          "hasWarnings": {
+            "type": "boolean",
+            "description": "<p>True, if there are any error messages.</p><p>Error details are provided in the messages[] array.</p>",
+            "example": true
+          },
+          "messages": {
+            "type": "array",
+            "description": "<p>Error or warning messages at the request level.</p><p>There may be additional messages[] arrays at lower data levels as specified in the documentation.</p>",
+            "items": {
+              "$ref": "#/components/schemas/ResponseMessageDTO"
+            }
+          },
+          "countCreated": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of created materials."
+          },
+          "countUpdated": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of updated materials."
+          },
+          "countError": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of errors while processing the request, e.g. because of missing mandatory fields."
+          },
+          "countIgnored": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of materials that have been ignored while processing the request, e.g. because of missing data."
+          },
+          "countLocked": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of locked materials (not updated)."
+          },
+          "countDeleted": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of deleted materials due to 'isDisabled' flag."
+          }
+        }
+      },
+      "ECMaterialMFDDTO": {
+        "type": "object",
+        "description": "A material classification to be created or updated in the master file data.",
+        "properties": {
+          "materialId": {
+            "type": "string",
+            "description": "The unique, immutable id of the material, which should never be changed."
+          },
+          "materialNumber": {
+            "type": "string",
+            "description": "The unique material number of the material classification."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the material classification."
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "If <code>true</code>, the material classification is (logically) deleted."
+          },
+          "materialClassifications": {
+            "type": "array",
+            "description": "The attributes of the material, e.g. export control numbers, commodity code and other relevant numbers for export control checks and license matching. Note that material numbers will be ignored. Use <code>materialNumber</code> instead.",
+            "items": {
+              "$ref": "#/components/schemas/ECClassificationDTO"
+            }
+          }
+        },
+        "required": [
+          "materialId"
+        ]
+      },
+      "SetECMaterialMasterFileDataRequestDTO": {
+        "type": "object",
+        "description": "A request to create or update multiple material classifications in the master file data.",
+        "properties": {
+          "clientSystemId": {
+            "type": "string",
+            "description": "<p>Id of the sending client system.</p><p>e.g. Installation ID of the sending host or ERP system.</p><p>Maximum length: 20</p>",
+            "example": "TEST_ID"
+          },
+          "clientIdentCode": {
+            "type": "string",
+            "description": "<p>Client identification code.</p><p>Maximum length: 10</p>",
+            "example": "APITEST"
+          },
+          "userName": {
+            "type": "string",
+            "description": "<p>User who initiated the request from the client system.</p><p>If the user is found either in the system's user management or in a connected LDAP directory, the request runs under this user's roles.</p><p>If the user is not found, the request is only granted the basic 'I_EVERYONE' role. The user name may be used for logging purposes in this case.</p><p>Actual authentication is handled separately via the request's headers, so no password is required in the request's data.</p>",
+            "example": "API_TEST"
+          },
+          "resultLanguageIsoCodes": {
+            "type": "array",
+            "description": "<p>2-letter ISO codes of the languages in which texts will be returned.</p><p>English ('en') and German ('de') are typically supported by default. Other languages may be supported.</p><p>Translations will be looked up in the order of the provided language codes. If a translation is not available in one language, the next language is used instead.</p>",
+            "example": [
+              "en",
+              "de"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "materialDTOs": {
+            "type": "array",
+            "description": "The material classifications to be created or updated.",
+            "items": {
+              "$ref": "#/components/schemas/ECMaterialMFDDTO"
+            }
+          }
+        },
+        "required": [
+          "materialDTOs"
+        ]
+      },
       "UpdateCustomsInfoResponseDTO": {
         "type": "object",
         "description": "Response of <code>/ExportControl/v2/updateCustomsInfo</code>.",
@@ -12713,10 +12976,10 @@
           },
           "inputStream": {},
           "content": {},
-          "outputStream": {},
           "contentType": {
             "type": "string"
           },
+          "outputStream": {},
           "transferDataFlavors": {
             "type": "array",
             "items": {
@@ -12748,10 +13011,10 @@
             "type": "string"
           },
           "inputStream": {},
-          "outputStream": {},
           "contentType": {
             "type": "string"
-          }
+          },
+          "outputStream": {}
         }
       },
       "DownloadFileResponseDTO": {
